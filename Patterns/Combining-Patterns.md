@@ -162,6 +162,66 @@ begin
 end;
 ```
 
+## Policy Wrap: A Cleaner Way to Combine Policies
+
+Every example so far combines policies by manually nesting `Execute` calls. The [Policy Wrap](PolicyWrap.md) pattern does the same thing without the growing indentation: `Wrap([A, B])` executes `A(B(action))`, exactly like calling `A.Execute` with a closure that calls `B.Execute`.
+
+The manual Retry + Timeout combination:
+
+```pascal
+Retry.Execute(
+  procedure
+  begin
+    Timeout.Execute(procedure begin CallExternalService; end);
+  end);
+```
+
+is equivalent to:
+
+```pascal
+uses Murphy.Policy.Wrap;
+
+var Policy: IPolicyWrap;
+begin
+  Policy := TPolicyWrapBuilder.Wrap([Retry, Timeout]);
+  Policy.Execute(procedure begin CallExternalService; end);
+end;
+```
+
+Policy Wrap only accepts `IExecutablePolicy` implementations - Retry, Circuit Breaker, Rate Limit, Timeout, Bulkhead, Hedging, and other wraps. `IFallbackPolicy<TResult>` and `ICachePolicy<TResult>` are not `IExecutablePolicy` (they return a value via `TFunc<TResult>`), so a Fallback or Cache policy at the edge of a composition still needs to wrap the `IPolicyWrap.Execute` call manually:
+
+```pascal
+uses Murphy.Policy.Fallback, Murphy.Policy.Retry, Murphy.Policy.CircuitBreaker, Murphy.Policy.Wrap;
+
+function GetCriticalData: string;
+var
+  Resilient: IPolicyWrap;
+  Fallback: IFallbackPolicy<string>;
+begin
+  Resilient := TPolicyWrapBuilder.Wrap([
+    TRetryBuilder.Handle(EIdHTTPProtocolException).Retry(2).Wait(TTimeSpan.FromSeconds(1)),
+    TCircuitBreakerBuilder.Handle(Exception).Fail(5).Within(TTimeSpan.FromMinutes(1))
+  ]);
+
+  Fallback := TFallbackBuilder<string>
+    .Handle([Exception, EBrokenCircuitException])
+    .Fallback(function: string begin Result := GetFromCache; end)
+    .Build;
+
+  Result := Fallback.Execute(
+    function: string
+    begin
+      Resilient.Execute(
+        procedure
+        begin
+          Result := FetchFromAPI;
+        end);
+    end);
+end;
+```
+
+See the [Policy Wrap Pattern Guide](PolicyWrap.md) and its [API Reference](../API-Reference/PolicyWrap-Policy.md) for more details.
+
 ## Ordering Matters
 
 The order in which you combine policies affects behavior:
@@ -253,4 +313,4 @@ end;
 
 ---
 
-[Back to Index](../README.md)
+[Back to Index](../Home.md)

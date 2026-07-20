@@ -340,7 +340,7 @@ Run the demo to see the patterns in action and explore the code for more example
 
 Now that you've learned the basics:
 
-- **Deep Dive**: Read the [Pattern Guides](README.md#pattern-guides) for comprehensive examples
+- **Deep Dive**: Read the [Pattern Guides](Home.md#pattern-guides) for comprehensive examples
 - **API Reference**: Explore the [API Reference](API-Reference/README.md) for detailed documentation
 - **Advanced Usage**: Learn about [Combining Patterns](Patterns/Combining-Patterns.md)
 - **Best Practices**: Review [Best Practices](Advanced/Best-Practices.md) for production use
@@ -361,4 +361,4 @@ Enable test mode and verify your exception types are correct. Check the [Testing
 
 ---
 
-[← Introduction](01-Introduction.md) | [Back to Index](README.md) | [Chaos Engineering Basics →](03-Chaos-Engineering.md)
+[← Introduction](01-Introduction.md) | [Back to Index](Home.md) | [Chaos Engineering Basics →](03-Chaos-Engineering.md)

@@ -504,10 +504,10 @@ Source/
 ## Next Steps
 
 - **Implement your own policies**: Follow the extension guide above
-- **Review specific patterns**: See [Pattern Guides](README.md#pattern-guides)
+- **Review specific patterns**: See [Pattern Guides](Home.md#pattern-guides)
 - **Explore API details**: Check [API Reference](API-Reference/README.md)
 - **Learn best practices**: Read [Best Practices](Advanced/Best-Practices.md)
 
 ---
 
-[← Chaos Engineering](03-Chaos-Engineering.md) | [Back to Index](README.md) | [API Reference →](API-Reference/README.md)
+[← Chaos Engineering](03-Chaos-Engineering.md) | [Back to Index](Home.md) | [API Reference →](API-Reference/README.md)

@@ -228,7 +228,7 @@ end;
 ## Resources
 
 ### Murphy Documentation
-- [Pattern Guides](README.md#pattern-guides) - Detailed guides for each pattern
+- [Pattern Guides](Home.md#pattern-guides) - Detailed guides for each pattern
 - [API Reference](API-Reference/README.md) - Complete API documentation
 - [Combining Patterns](Patterns/Combining-Patterns.md) - Advanced resilience strategies
 
@@ -248,4 +248,4 @@ end;
 
 ---
 
-[← Getting Started](02-Getting-Started.md) | [Back to Index](README.md) | [Architecture →](04-Architecture.md)
+[← Getting Started](02-Getting-Started.md) | [Back to Index](Home.md) | [Architecture →](04-Architecture.md)

@@ -527,4 +527,4 @@ Rate limiting works well with:
 
 ---
 
-[← Fallback Policy](Fallback-Policy.md) | [API Reference Index](README.md) | [Pattern Guides](../README.md#pattern-guides)
+[← Fallback Policy](Fallback-Policy.md) | [API Reference Index](README.md) | [Timeout Policy →](Timeout-Policy.md)

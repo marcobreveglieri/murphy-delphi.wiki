@@ -1,6 +1,6 @@
 # Murphy for Delphi - Documentation
 
-Welcome to the Murphy for Delphi documentation! Murphy is a comprehensive Chaos Engineering library for Delphi that provides ready-to-use implementations of common resilience and fault-tolerance patterns.
+Welcome to the Murphy for Delphi documentation! Murphy is a comprehensive Chaos Engineering library for Delphi that provides ready-to-use implementations of nine common resilience and fault-tolerance patterns.
 
 > [!IMPORTANT]
 >
@@ -23,12 +23,22 @@ Welcome to the Murphy for Delphi documentation! Murphy is a comprehensive Chaos 
   - [Circuit Breaker Policy](API-Reference/CircuitBreaker-Policy.md) - Circuit Breaker pattern API
   - [Fallback Policy](API-Reference/Fallback-Policy.md) - Fallback pattern API
   - [Rate Limit Policy](API-Reference/RateLimit-Policy.md) - Rate Limit pattern API
+  - [Timeout Policy](API-Reference/Timeout-Policy.md) - Timeout pattern API
+  - [Bulkhead Policy](API-Reference/Bulkhead-Policy.md) - Bulkhead pattern API
+  - [Cache Policy](API-Reference/Cache-Policy.md) - Cache pattern API
+  - [Hedging Policy](API-Reference/Hedging-Policy.md) - Hedging pattern API
+  - [Policy Wrap](API-Reference/PolicyWrap-Policy.md) - Policy composition API
 
 ### Pattern Guides
 - [Retry Pattern](Patterns/Retry.md) - Automatic retry with configurable delays
 - [Circuit Breaker Pattern](Patterns/CircuitBreaker.md) - Prevent cascading failures
 - [Fallback Pattern](Patterns/Fallback.md) - Provide alternative results on failure
 - [Rate Limit Pattern](Patterns/RateLimit.md) - Control operation rate
+- [Timeout Pattern](Patterns/Timeout.md) - Abort operations that take too long
+- [Bulkhead Pattern](Patterns/Bulkhead.md) - Isolate resources by limiting concurrency
+- [Cache Pattern](Patterns/Cache.md) - Cache expensive results, serve stale data on failure
+- [Hedging Pattern](Patterns/Hedging.md) - Reduce tail latency with parallel attempts
+- [Policy Wrap](Patterns/PolicyWrap.md) - Combine multiple policies into one
 - [Combining Patterns](Patterns/Combining-Patterns.md) - Advanced: Using multiple patterns together
 
 ### Advanced Topics
@@ -76,6 +86,11 @@ end;
 | **Circuit Breaker** | Prevent cascading failures | Protect against persistent downstream failures |
 | **Fallback** | Provide alternative results | Return cached data, default values, or degraded functionality |
 | **Rate Limit** | Control operation rate | Prevent API throttling, protect resource consumption |
+| **Timeout** | Abort operations that take too long | Slow network calls, unresponsive services, enforcing SLAs |
+| **Bulkhead** | Limit concurrent executions | Protect connection pools, isolate workloads, cap parallel work |
+| **Cache** | Cache expensive results for a duration | Expensive lookups, remote configuration, reducing backend load |
+| **Hedging** | Launch parallel attempts, return the first success | Tail-latency reduction, replicated services, flaky endpoints |
+| **Policy Wrap** | Combine multiple policies into one | Sophisticated resilience strategies, combining retry/timeout/circuit breaker |
 
 ## Requirements
 

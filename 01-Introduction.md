@@ -145,8 +145,8 @@ Murphy for Delphi is inspired by:
 - **New to Chaos Engineering?** Read [Chaos Engineering Basics](03-Chaos-Engineering.md)
 - **Ready to start?** Check out [Getting Started](02-Getting-Started.md)
 - **Want to dive deep?** Explore the [Architecture](04-Architecture.md)
-- **Need specific pattern info?** See the [Pattern Guides](README.md#pattern-guides)
+- **Need specific pattern info?** See the [Pattern Guides](Home.md#pattern-guides)
 
 ---
 
-[← Back to Index](README.md) | [Getting Started →](02-Getting-Started.md)
+[← Back to Index](Home.md) | [Getting Started →](02-Getting-Started.md)

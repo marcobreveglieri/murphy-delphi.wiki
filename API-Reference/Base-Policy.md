@@ -8,6 +8,7 @@ This unit contains the foundational interfaces and base classes used by all Murp
 
 The base policy layer provides:
 - **IPolicy** - The root interface implemented by all policies
+- **IExecutablePolicy** - Interface for policies that execute a parameterless `TProc`, and can therefore participate in a [Policy Wrap](PolicyWrap-Policy.md)
 - **TPolicy** - Abstract base class with common functionality
 - **TPolicyBuilder<TPolicy>** - Generic base class for fluent builders
 
@@ -16,6 +17,7 @@ All specific policy implementations (Retry, Circuit Breaker, etc.) inherit from 
 ## Table of Contents
 
 - [IPolicy Interface](#ipolicy-interface)
+- [IExecutablePolicy Interface](#iexecutablepolicy-interface)
 - [TPolicy Base Class](#tpolicy-base-class)
 - [TPolicyBuilder Generic Base](#tpolicybuilder-generic-base)
 - [Usage Examples](#usage-examples)
@@ -75,6 +77,39 @@ end;
 - Uses `InheritsFrom` check, so derived exception types are also handled
 - Returns `False` if no exception types were configured
 - Typically you don't call this directly - policies call it internally
+
+---
+
+## IExecutablePolicy Interface
+
+Extends `IPolicy` with a single `Execute` method, and is the contract required for a policy to participate in a [Policy Wrap](PolicyWrap-Policy.md).
+
+### Declaration
+
+```pascal
+type
+  IExecutablePolicy = interface(IPolicy)
+    ['{79460F38-81AD-48CF-8A2A-F10028F86F1B}']
+    procedure Execute(AProc: TProc);
+  end;
+```
+
+### Methods
+
+#### Execute
+
+```pascal
+procedure Execute(AProc: TProc);
+```
+
+**Description**: Executes a parameterless action under the policy's resilience logic.
+
+**Parameters**:
+- `AProc: TProc` - Anonymous procedure to execute
+
+**Implementers**: `IRetryPolicy`, `ICircuitBreakerPolicy`, `IRateLimitPolicy`, `ITimeoutPolicy`, `IBulkheadPolicy`, `IHedgingPolicy`, and `IPolicyWrap` (which is itself composable, allowing wraps to nest inside other wraps).
+
+**Non-implementers**: `IFallbackPolicy<TResult>` and `ICachePolicy<TResult>` do not implement this interface, since their `Execute` method takes a `TFunc<TResult>` and returns a value instead of taking a `TProc`. As a consequence, Fallback and Cache policies cannot be combined via [Policy Wrap](PolicyWrap-Policy.md).
 
 ---
 
@@ -388,6 +423,7 @@ end;
 - [Architecture](../04-Architecture.md#base-policy-infrastructure) - Design and structure
 - [Retry Policy API](Retry-Policy.md) - Example of derived policy
 - [Circuit Breaker Policy API](CircuitBreaker-Policy.md) - Another derived policy
+- [Policy Wrap API](PolicyWrap-Policy.md) - Composing `IExecutablePolicy` implementations together
 - [Creating Custom Policies](../04-Architecture.md#adding-a-new-policy-pattern) - Extension guide
 
 ---
