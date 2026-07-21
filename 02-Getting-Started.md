@@ -11,15 +11,15 @@ Murphy makes use of modern Delphi features such as inline variables, generics, a
 
 ## Installation
 
-### Using Boss Package Manager (Recommended)
+### Using Blocks Package Manager (Recommended)
 
-The easiest way to install Murphy is using the [Boss package manager](https://github.com/HashLoad/boss):
+The easiest way to install Murphy is using the [Blocks package manager](https://github.com/delphi-blocks/blocks):
 
 ```bash
-boss install marcobreveglieri/murphy-delphi
+blocks install marcobreveglieri.murphy-delphi
 ```
 
-Boss will automatically download the library and configure your project paths.
+Blocks will automatically download the library and configure your project paths.
 
 ### Manual Installation
 

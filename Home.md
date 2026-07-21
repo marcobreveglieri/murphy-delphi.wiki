@@ -50,8 +50,8 @@ Welcome to the Murphy for Delphi documentation! Murphy is a comprehensive Chaos 
 
 ### Installation
 ```bash
-# Using Boss package manager
-boss install github.com/marcobreveglieri/murphy-delphi
+# Using Blocks package manager
+blocks install marcobreveglieri.murphy-delphi
 ```
 
 ### Quick Example

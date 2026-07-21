@@ -34,7 +34,7 @@ git checkout -b fix/bug-description
 ### 3. Set Up Development Environment
 
 - Delphi 11 Alexandria or later
-- Install Boss package manager (optional but recommended)
+- Install Blocks package manager (optional but recommended)
 - Load `Murphy.dpk` or the demo project
 
 ## Code Standards
